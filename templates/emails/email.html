@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ subject }}</title>
+  <!--[if !mso]><!-->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700">
+  <!--<![endif]-->
+  <style>
+    .content img { max-width: 100% !important; height: auto !important; }
+    .content table { max-width: 100% !important; }
+    .content a { color: #1a5fa8; }
+    @media (max-width: 600px) {
+      .outer { padding: 0 !important; }
+      .pad { padding-left: 20px !important; padding-right: 20px !important; }
+      .title { font-size: 26px !important; line-height: 32px !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background: #e9edf2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #e9edf2; font-family: Lato, 'Helvetica Neue', Arial, Helvetica, sans-serif; color: #293b52;">
+  <tr>
+    <td class="outer" align="center" style="padding: 32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 680px; background: #ffffff;">
+        <tr>
+          <td class="pad" style="background: #293b52; padding: 36px 40px;">
+            <h1 class="title" style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; color: #ffffff;">{{ subject }}</h1>
+          </td>
+        </tr>
+        <tr>
+          <td class="pad" style="background: #f8d16c; padding: 16px 40px 18px; font-size: 15px; line-height: 22px;">
+            {% if sender %}Posted by <b>{{ sender }}</b><br>{% endif %}{{ sent_at }}
+          </td>
+        </tr>
+        <tr>
+          <td class="content pad" style="padding: 20px 40px 8px; font-size: 16px; line-height: 26px;">{{ body|safe }}</td>
+        </tr>
+        {% if target_url %}
+        <tr>
+          <td class="pad" style="padding: 8px 40px 0;">
+            <a href="{{ target_url }}" target="_blank" style="display: inline-block; background: #f8d16c; border-radius: 4px; padding: 14px 28px; font-size: 16px; line-height: 20px; font-weight: 700; color: #293b52; text-decoration: none;">{{ target_name }}</a>
+          </td>
+        </tr>
+        {% endif %}
+        <tr><td style="font-size: 0; line-height: 0; height: 40px;">&nbsp;</td></tr>
+        <tr>
+          <td class="pad" style="background: #293b52; padding: 28px 40px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="font-size: 14px; line-height: 24px; color: #ffffff;">
+                  <b style="font-size: 16px;">{{ maintainers }}</b><br>
+                  <a href="mailto:{{ contact_email }}" style="color: #f8d16c; text-decoration: none;">{{ contact_email }}</a>
+                  {% if social_links %}<br>{% for name, url in social_links %}<a href="{{ url }}" target="_blank" style="color: #f8d16c; text-decoration: none;">{{ name }}</a>{% if not forloop.last %}&nbsp;&nbsp;&nbsp; {% endif %}{% endfor %}{% endif %}
+                </td>
+                <td width="66" style="padding-left: 16px;"><img src="cid:logo" width="66" height="66" alt="IMG" style="display: block;"></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

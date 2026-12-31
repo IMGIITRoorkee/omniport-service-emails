@@ -105,28 +105,16 @@ def email_push(
             use_primary_email,
             check_if_primary_email_verified
         )
-    html_content = get_html_content()
-    if html_content is not None:
-        if by is not None:
-            sender = Person.objects.get(id=by).full_name
-            html_content = html_content.replace('Sender', sender)
-        else:
-            sender = ''
-            html_content = html_content.replace(
-                '<b>Posted By:</b> Sender', sender
-            )
-        body = html_content.replace(
-            'Subject', subject_text
-        ).replace(
-            'Body', body_text
-        ).replace(
-            'TargetApp', target_name
-        ).replace(
-            'TargetURL', target_url
-        ).replace(
-            'Time', datetime.now().strftime('%d %B %Y at %H:%M')
-        )
-
+    sender = Person.objects.get(id=by).full_name if by is not None else ''
+    body = get_html_content(
+        subject=subject_text,
+        body=body_text,
+        sender=sender,
+        sent_at=datetime.now().strftime('%d %B %Y at %H:%M'),
+        target_name=target_name,
+        target_url=target_url,
+    )
+    if body is not None:
         for recipient in recipients:
             queue_push.delay(
                 subject_text,

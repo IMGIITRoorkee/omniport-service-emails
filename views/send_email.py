@@ -23,7 +23,9 @@ class SendEmail(APIView):
         category = self.request.category
 
         email_ids = self.request.data.get('email_ids', None)
-        if not email_ids:
+        subject = self.request.data.get('subject', None)
+        body = self.request.data.get('body', None)
+        if not email_ids or subject is None or body is None:
             return Response(
                 data={
                     'success': False,
@@ -32,8 +34,6 @@ class SendEmail(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        subject = self.request.data.get('subject', None)
-        body = self.request.data.get('body', None)
         by = self.request.data.get('by', None)
         target_app_name = self.request.data.get(
             'targetAppName',
